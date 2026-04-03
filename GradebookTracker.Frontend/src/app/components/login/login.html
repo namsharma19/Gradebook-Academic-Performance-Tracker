@@ -1,0 +1,35 @@
+<div class="flex items-center justify-center min-h-[80vh] animate-fade-in">
+  <div class="card w-full" style="max-width: 400px; border-top: 4px solid var(--accent-secondary);">
+    <h2 class="text-center mb-6">Welcome Back</h2>
+
+    @if (errorMessage()) {
+      <div class="p-3 mb-4 text-sm text-red-100 bg-red-900 border border-red-500 rounded-lg">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input type="email" id="email" formControlName="email" class="form-control" placeholder="name@school.edu">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" formControlName="password" class="form-control" placeholder="Your password">
+      </div>
+
+      <button type="submit" class="btn btn-secondary btn-block mt-4 py-3 text-base" [disabled]="loginForm.invalid || isLoading()">
+        @if (isLoading()) {
+          Authenticating...
+        } @else {
+          Login
+        }
+      </button>
+
+      <div class="text-center mt-6 text-sm text-secondary">
+        Don't have an account? <a routerLink="/register" style="color: var(--accent-secondary); text-decoration: none;">Register here</a>
+      </div>
+    </form>
+  </div>
+</div>

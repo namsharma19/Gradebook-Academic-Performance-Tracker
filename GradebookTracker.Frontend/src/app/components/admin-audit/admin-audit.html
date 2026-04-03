@@ -1,0 +1,200 @@
+<div class="admin-audit-page animate-fade-in">
+
+  <!-- Header -->
+  <div class="page-header mb-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="page-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:8px; color: var(--accent-primary)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          Admin Audit Trail
+        </h2>
+        <p class="subtitle">Immutable, read-only log of all grade events. No entry can be edited or deleted.</p>
+      </div>
+      <span class="admin-badge">Admin Only</span>
+    </div>
+  </div>
+
+  <!-- Summary Stats -->
+  @if(summary) {
+    <div class="stats-grid mb-6">
+      <div class="stat-card total">
+        <div class="stat-icon">📋</div>
+        <div class="stat-num">{{ summary.total }}</div>
+        <div class="stat-label">Total Events</div>
+      </div>
+      <div class="stat-card recent">
+        <div class="stat-icon">🕐</div>
+        <div class="stat-num">{{ summary.last7Days }}</div>
+        <div class="stat-label">Last 7 Days</div>
+      </div>
+      @for(t of summary.byType; track t.eventType) {
+        <div class="stat-card">
+          <div class="stat-icon">
+            @switch(t.eventType) {
+              @case('Create') { ✅ }
+              @case('Edit')   { ✏️ }
+              @case('Delete') { 🗑️ }
+              @case('Publish'){ 📤 }
+              @case('Correct'){ 🔁 }
+              @default { 📌 }
+            }
+          </div>
+          <div class="stat-num">{{ t.count }}</div>
+          <div class="stat-label">{{ t.eventType }}</div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Filters -->
+  <div class="card filter-card mb-6">
+    <div class="filter-header">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+      Filter Audit Logs
+    </div>
+    <form [formGroup]="filterForm" (ngSubmit)="onFilter()" class="filter-grid">
+
+      <div class="form-group mb-0">
+        <label class="form-label">Event Type</label>
+        <select formControlName="eventType" class="form-control">
+          <option value="">All Events</option>
+          @for(et of eventTypes; track et) {
+            <option [value]="et">{{ et }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group mb-0">
+        <label class="form-label">Reference Type</label>
+        <select formControlName="referenceType" class="form-control">
+          <option value="">All</option>
+          <option value="GradeEntry">Grade Entry</option>
+          <option value="Subject">Subject (Publishes)</option>
+          <option value="AssessmentWeighting">Weighting</option>
+          <option value="AcademicTerm">Academic Term</option>
+        </select>
+      </div>
+
+      <div class="form-group mb-0">
+        <label class="form-label">Student</label>
+        <select formControlName="studentId" class="form-control">
+          <option value="">All Students</option>
+          @for(s of students; track s.id) {
+            <option [value]="s.id">{{ s.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group mb-0">
+        <label class="form-label">Subject</label>
+        <select formControlName="subjectId" class="form-control">
+          <option value="">All Subjects</option>
+          @for(s of subjects; track s.id) {
+            <option [value]="s.id">{{ s.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group mb-0">
+        <label class="form-label">Start Date</label>
+        <input type="date" formControlName="startDate" class="form-control">
+      </div>
+
+      <div class="form-group mb-0">
+        <label class="form-label">End Date</label>
+        <input type="date" formControlName="endDate" class="form-control">
+      </div>
+
+      <div class="form-group mb-0">
+        <label class="form-label">Reference ID</label>
+        <input type="number" formControlName="referenceId" class="form-control" placeholder="Optional">
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" class="btn btn-secondary" (click)="reset()">Reset</button>
+        <button type="submit" class="btn btn-primary">Apply Filter</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Read-Only Notice -->
+  <div class="readonly-notice mb-4">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+    Audit log entries are <strong>read-only</strong>. No role (including Admin) can edit or delete these records.
+    Showing {{ logs.length }} of {{ totalCount }} records.
+  </div>
+
+  <!-- Log Table -->
+  <div class="card overflow-x-auto">
+    <table class="data-table audit-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Event</th>
+          <th>Reference</th>
+          <th>Ref ID</th>
+          <th>Actor ID</th>
+          <th>Before</th>
+          <th>After</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if(isLoading) {
+          <tr><td colspan="8" class="text-center py-10">
+            <div class="loading-spinner"></div>
+            <div class="mt-2 text-muted">Loading audit records...</div>
+          </td></tr>
+        }
+        @for(log of logs; track log.id) {
+          <tr class="audit-row">
+            <td class="id-cell">#{{ log.id }}</td>
+            <td>
+              <span class="audit-badge" [ngClass]="badgeClass(log.eventType)">
+                {{ log.eventType }}
+              </span>
+            </td>
+            <td class="ref-type">{{ log.referenceType }}</td>
+            <td class="text-center">{{ log.referenceId || '—' }}</td>
+            <td class="actor-cell">
+              <span class="actor-chip">User #{{ log.actorId }}</span>
+            </td>
+            <td class="value-cell">
+              @if(log.originalValue) {
+                <span class="old-val">{{ log.originalValue }}</span>
+              } @else {
+                <span class="text-muted">—</span>
+              }
+            </td>
+            <td class="value-cell">
+              @if(log.newValue) {
+                <span class="new-val">{{ log.newValue }}</span>
+              } @else {
+                <span class="text-muted">—</span>
+              }
+            </td>
+            <td class="timestamp-cell">{{ log.timestamp | date:'dd MMM y, HH:mm:ss' }}</td>
+          </tr>
+        }
+        @if(!isLoading && logs.length === 0) {
+          <tr>
+            <td colspan="8" class="text-center py-10 text-muted">
+              No audit log entries found matching your filter criteria.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  @if(totalPages > 1) {
+    <div class="pagination mt-4">
+      <button class="btn btn-secondary" [disabled]="currentPage === 1" (click)="prevPage()">← Prev</button>
+      <span class="page-info">Page {{ currentPage }} of {{ totalPages }}</span>
+      <button class="btn btn-secondary" [disabled]="currentPage === totalPages" (click)="nextPage()">Next →</button>
+    </div>
+  }
+
+</div>

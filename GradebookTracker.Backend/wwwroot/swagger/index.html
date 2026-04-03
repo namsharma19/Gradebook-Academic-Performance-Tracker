@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradebook API - Swagger UI</title>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-standalone.min.css">
+    <link rel="icon" type="image/png" href="https://fastapi.tiangolo.com/img/favicon.png" sizes="32x32">
+    <style>
+        html {
+            box-sizing: border-box;
+            overflow: -moz-scrollbars-vertical;
+            overflow-y: scroll;
+        }
+
+        *,
+        *:before,
+        *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .swagger-ui {
+            max-width: 100%;
+        }
+
+        /* Custom Header Styling */
+        .swagger-ui .topbar {
+            background: linear-gradient(90deg, #1e3a5f 0%, #2c5282 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .swagger-ui .topbar-title {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .swagger-ui .info {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            border-left: 5px solid #1e3a5f;
+        }
+
+        .swagger-ui .info .title {
+            color: #1e3a5f;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .swagger-ui .info .description {
+            color: #555;
+            margin-top: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .swagger-ui .authorization__container {
+            background: #e8f4f8;
+            border: 2px solid #b3d9e8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .swagger-ui section.models {
+            background: #f5f5f5;
+        }
+
+        /* Custom endpoint grouping colors */
+        .swagger-ui .opblock.opblock-get {
+            border-color: #488aef;
+            background: rgba(72, 138, 239, 0.06);
+        }
+
+        .swagger-ui .opblock.opblock-get .opblock-summary {
+            border-color: #488aef;
+        }
+
+        .swagger-ui .opblock.opblock-post {
+            border-color: #49cc90;
+            background: rgba(73, 204, 144, 0.06);
+        }
+
+        .swagger-ui .opblock.opblock-post .opblock-summary {
+            border-color: #49cc90;
+        }
+
+        .swagger-ui .opblock.opblock-put {
+            border-color: #fca130;
+            background: rgba(252, 161, 48, 0.06);
+        }
+
+        .swagger-ui .opblock.opblock-put .opblock-summary {
+            border-color: #fca130;
+        }
+
+        .swagger-ui .opblock.opblock-delete {
+            border-color: #f93e3e;
+            background: rgba(249, 62, 62, 0.06);
+        }
+
+        .swagger-ui .opblock.opblock-delete .opblock-summary {
+            border-color: #f93e3e;
+        }
+
+        .swagger-ui .scheme-container {
+            background: #fff;
+            padding: 30px 0;
+        }
+
+        .auth-info-banner {
+            animation: slideDown 0.3s ease-in;
+            background: linear-gradient(135deg, #fff3cd 0%, #fffbf0 100%);
+            border-left: 4px solid #ffc107;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #1e3a5f;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1e3a5f;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-banner {
+            display: none;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px;
+        }
+
+        .error-banner.show {
+            display: block;
+            animation: slideDown 0.3s ease-in;
+        }
+
+        .success-banner {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px;
+        }
+
+        .success-banner.show {
+            display: block;
+            animation: slideDown 0.3s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading" class="loading-spinner active">
+        <div class="spinner"></div>
+        <p>Loading Swagger API Documentation...</p>
+    </div>
+
+    <div id="error" class="error-banner"></div>
+    <div id="success" class="success-banner"></div>
+
+    <div id="swagger-ui"></div>
+
+    <!-- Swagger UI JS Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-standalone-preset.min.js"></script>
+
+    <script>
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = '❌ ' + message;
+            errorDiv.classList.add('show');
+            console.error(message);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success');
+            successDiv.textContent = '✅ ' + message;
+            successDiv.classList.add('show');
+            setTimeout(() => {
+                successDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        // Hide loading spinner
+        function hideLoading() {
+            const loading = document.getElementById('loading');
+            loading.classList.remove('active');
+        }
+
+        // Initialize Swagger UI
+        window.onload = function () {
+            console.log("Page loaded, initializing Swagger UI...");
+            
+            try {
+                // Check if swagger JSON endpoint is accessible
+                fetch("/swagger/v1/swagger.json")
+                    .then(response => {
+                        console.log("Swagger JSON response status:", response.status);
+                        if (!response.ok) {
+                            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log("Swagger JSON loaded successfully:", data);
+                        initializeSwaggerUI();
+                    })
+                    .catch(error => {
+                        console.error("Error loading swagger JSON:", error);
+                        hideLoading();
+                        showError('Failed to load API specification: ' + error.message + '. Make sure the API is running and swagger is configured.');
+                    });
+
+            } catch (error) {
+                hideLoading();
+                showError('Error: ' + error.message);
+                console.error('Error:', error);
+            }
+        };
+
+        // Initialize Swagger UI with proper error handling
+        function initializeSwaggerUI() {
+            try {
+                console.log("SwaggerUIBundle:", typeof SwaggerUIBundle);
+                console.log("SwaggerUIStandalonePreset:", typeof SwaggerUIStandalonePreset);
+
+                if (!SwaggerUIBundle || !SwaggerUIStandalonePreset) {
+                    throw new Error("Swagger UI libraries not loaded. Check CDN connections.");
+                }
+
+                const ui = SwaggerUIBundle({
+                    url: "/swagger/v1/swagger.json",
+                    dom_id: '#swagger-ui',
+                    presets: [
+                        SwaggerUIBundle.presets.apis,
+                        SwaggerUIStandalonePreset
+                    ],
+                    plugins: [
+                        SwaggerUIBundle.plugins.DownloadUrl
+                    ],
+                    layout: "BaseLayout",
+                    requestInterceptor: (request) => {
+                        console.log("Request:", request);
+                        return request;
+                    },
+                    responseInterceptor: (response) => {
+                        console.log("Response:", response);
+                        return response;
+                    },
+                    deepLinking: true,
+                    tryItOutEnabled: true,
+                    showOperationFilterTag: true,
+                    displayOperationId: true,
+                    docExpansion: "list",
+                    defaultModelsExpandDepth: 1,
+                    filter: true,
+                    showCommonExtensions: true,
+                    supportedSubmitMethods: ['get', 'post', 'put', 'delete', 'patch'],
+                    onFailure: function(error) {
+                        hideLoading();
+                        const errorMsg = error?.message || 'Unknown error';
+                        showError('Failed to load Swagger UI: ' + errorMsg);
+                        console.error('Swagger UI Error:', error);
+                    },
+                    onComplete: function () {
+                        hideLoading();
+                        showSuccess('Swagger UI loaded successfully!');
+                        console.log("✅ Swagger UI loaded successfully!");
+                        
+                        // Customize header
+                        setTimeout(() => {
+                            const topbar = document.querySelector('.swagger-ui .topbar');
+                            if (topbar) {
+                                topbar.innerHTML = `
+                                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 30px;">
+                                        <div>
+                                            <h2 style="color: white; margin: 0; font-size: 28px; font-weight: 600;">📚 Gradebook API</h2>
+                                            <p style="color: #ddd; margin: 5px 0 0 0; font-size: 13px;">Academic Performance Tracking & Grade Management System</p>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <p style="color: #ddd; margin: 0; font-size: 12px;">API Version: <strong>v1.0.0</strong></p>
+                                            <p style="color: #ddd; margin: 5px 0 0 0; font-size: 11px;">Status: <span style="color: #4CAF50; font-weight: bold;">🟢 Online</span></p>
+                                        </div>
+                                    </div>
+                                `;
+                            }
+                        }, 100);
+
+                        // Add authorization guide banner
+                        setTimeout(() => {
+                            const infoSection = document.querySelector('.swagger-ui .info');
+                            if (infoSection && !document.querySelector('.auth-info-banner')) {
+                                const banner = document.createElement('div');
+                                banner.className = 'auth-info-banner';
+                                banner.innerHTML = `
+                                    <div style="border-radius: 6px; padding: 20px;">
+                                        <h3 style="margin: 0 0 12px 0; color: #856404; font-size: 16px; font-weight: 600;">🔐 JWT Authentication Required</h3>
+                                        <p style="margin: 0 0 15px 0; color: #856404; font-size: 13px; line-height: 1.6;">
+                                            This API uses <strong>JWT Bearer Token</strong> authentication for secure access.
+                                        </p>
+                                        <div style="background: rgba(0,0,0,0.05); padding: 12px; border-radius: 4px; margin-bottom: 15px;">
+                                            <p style="margin: 0 0 8px 0; color: #856404; font-size: 12px; font-weight: 600;">📋 Quick Start Steps:</p>
+                                            <ol style="margin: 8px 0; padding-left: 20px; color: #856404; font-size: 12px;">
+                                                <li style="margin: 5px 0;">Register a new user using <code style="background: white; padding: 2px 6px; border-radius: 3px; border: 1px solid #ffc107;">POST /api/auth/register</code></li>
+                                                <li style="margin: 5px 0;">Login using <code style="background: white; padding: 2px 6px; border-radius: 3px; border: 1px solid #ffc107;">POST /api/auth/login</code> to receive JWT token</li>
+                                                <li style="margin: 5px 0;">Click the green <strong>"🔓 Authorize"</strong> button at the top</li>
+                                                <li style="margin: 5px 0;">Paste your token in format: <code style="background: white; padding: 2px 6px; border-radius: 3px; border: 1px solid #ffc107;">Bearer YOUR_TOKEN_HERE</code></li>
+                                                <li style="margin: 5px 0;">Now all authorized endpoints will include your token automatically</li>
+                                            </ol>
+                                        </div>
+                                        <p style="margin: 0; color: #856404; font-size: 11px; font-style: italic;">
+                                            💡 <strong>Tip:</strong> Default test users are auto-created on first run: teacher1/Teacher@123 and student1/Student@123
+                                        </p>
+                                    </div>
+                                `;
+                                infoSection.insertBefore(banner, infoSection.firstChild);
+                            }
+                        }, 300);
+
+                        // Style the authorize button
+                        setTimeout(() => {
+                            const authBtn = document.querySelector('button.authorize');
+                            if (authBtn) {
+                                authBtn.style.backgroundColor = '#4CAF50';
+                                authBtn.style.borderColor = '#4CAF50';
+                                authBtn.style.color = 'white';
+                                authBtn.style.fontWeight = 'bold';
+                                authBtn.title = 'Click to add JWT Bearer token for authentication';
+                            }
+                        }, 500);
+                    }
+                });
+
+                window.ui = ui;
+
+            } catch (error) {
+                hideLoading();
+                showError('Error initializing Swagger UI: ' + error.message);
+                console.error('Error:', error);
+            }
+        }
+
+        // Additional error handling for network issues
+        window.addEventListener('error', function(event) {
+            console.error('Global error:', event.error);
+        });
+    </script>
+</body>
+</html>

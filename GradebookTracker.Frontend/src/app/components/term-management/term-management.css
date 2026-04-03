@@ -1,0 +1,12 @@
+/* Styles for Term Management */
+.icon-btn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.icon-btn:hover {
+  background-color: var(--bg-panel);
+  border-color: var(--border-color);
+}

@@ -1,0 +1,164 @@
+[3/23/2026 6:11:10 PM] TO: namratasharma1910@gmail.com | SUBJECT: Grades Published! | BODY: 
+                        <h3>Hello Pihu Sharma,</h3>
+                        <p>Your grades for <strong>English Literature</strong> have just been published.</p>
+                        <p>Please log in to the Gradebook Tracker portal to view your results.</p>
+                        <br/>
+                        <p>Best regards,<br/>The Academic Team</p>
+ERROR: SMTP Failure - The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.57 Client not authenticated to send mail. Error: 535 5.7.3 Authentication unsuccessful [PN4PR01CA0063.INDPRD01.PROD.OUTLOOK.COM 2026-03-23T12:41:10.703Z 08DE88D70DD3EF8F]
+
+[3/24/2026 5:08:33 PM] TO: Namrata.Sharma@rishabhsoft.com | SUBJECT: Grades Published! | BODY: 
+                        <h3>Hello Nams Rai,</h3>
+                        <p>Your grades for <strong>Mathematics</strong> have just been published.</p>
+                        <p>Please log in to the Gradebook Tracker portal to view your results.</p>
+                        <br/>
+                        <p>Best regards,<br/>The Academic Team</p>
+ERROR: SMTP Failure - The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.57 Client not authenticated to send mail. Error: 535 5.7.3 Authentication unsuccessful [PN4P287CA0060.INDP287.PROD.OUTLOOK.COM 2026-03-24T11:38:36.057Z 08DE887DA2CFB358]
+
+[3/24/2026 5:29:35 PM] TO: Namrata.Sharma@rishabhsoft.com | SUBJECT: Grades Published! | BODY: 
+                        <h3>Hello Nams Rai,</h3>
+                        <p>Your grades for <strong>Mathematics</strong> have just been published.</p>
+                        <p>Please log in to the Gradebook Tracker portal to view your results.</p>
+                        <br/>
+                        <p>Best regards,<br/>The Academic Team</p>
+ERROR: SMTP Failure - The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.57 Client not authenticated to send mail. Error: 535 5.7.3 Authentication unsuccessful [BM1PR01CA0150.INDPRD01.PROD.OUTLOOK.COM 2026-03-24T11:59:35.428Z 08DE88224E296DE1]
+
+[3/24/2026 7:04:27 PM] TO: Namrata.Sharma@rishabhsoft.com | SUBJECT: Academic Results Update | BODY: 
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 30px; border-radius: 12px; background-color: #f8fafc; border: 1px solid #e2e8f0;'>
+                        <h2 style='color: #1a202c; border-bottom: 2px solid #3b82f6; padding-bottom: 10px;'>Grades Published!</h2>
+                        <p style='font-size: 16px; color: #4a5568;'>Hello <strong>Nams Rai</strong>,</p>
+                        <p style='font-size: 15px; color: #4a5568;'>New grades for <span style='color: #3b82f6; font-weight: bold;'>English Literature</span> () have been published.</p>
+                        
+                        <table style='width: 100%; border-collapse: collapse; margin: 25px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);'>
+                            <thead style='background-color: #f1f5f9;'>
+                                <tr>
+                                    <th style='padding: 12px; text-align: left; font-size: 12px; color: #64748b; text-transform: uppercase;'>Assessment</th>
+                                    <th style='padding: 12px; text-align: right; font-size: 12px; color: #64748b; text-transform: uppercase;'>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Exam</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>30.00%</td></tr>
+                            </tbody>
+                            <tfoot style='background-color: #eff6ff;'>
+                                <tr>
+                                    <td style='padding: 12px; font-weight: bold; color: #1d4ed8;'>NEW CUMULATIVE MARKS</td>
+                                    <td style='padding: 12px; text-align: right; font-weight: 900; color: #1d4ed8; font-size: 18px;'>30.00%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div style='margin-top: 30px; text-align: center;'>
+                            <a href='#' style='background-color: #3b82f6; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;'>View Full Report Card</a>
+                        </div>
+
+                        <div style='margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 12px; color: #a0aec0; text-align: center;'>
+                            <p>Instructor: test@example.com</p>
+                            <p>&copy; 2026 Academic Management System | RSPL Group</p>
+                        </div>
+                    </div>
+ERROR: SMTP Failure - The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+
+[3/24/2026 7:05:26 PM] TO: Namrata.Sharma@rishabhsoft.com | SUBJECT: Academic Results Update | BODY: 
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 30px; border-radius: 12px; background-color: #f8fafc; border: 1px solid #e2e8f0;'>
+                        <h2 style='color: #1a202c; border-bottom: 2px solid #3b82f6; padding-bottom: 10px;'>Grades Published!</h2>
+                        <p style='font-size: 16px; color: #4a5568;'>Hello <strong>Nams Rai</strong>,</p>
+                        <p style='font-size: 15px; color: #4a5568;'>New grades for <span style='color: #3b82f6; font-weight: bold;'>English Literature</span> () have been published.</p>
+                        
+                        <table style='width: 100%; border-collapse: collapse; margin: 25px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);'>
+                            <thead style='background-color: #f1f5f9;'>
+                                <tr>
+                                    <th style='padding: 12px; text-align: left; font-size: 12px; color: #64748b; text-transform: uppercase;'>Assessment</th>
+                                    <th style='padding: 12px; text-align: right; font-size: 12px; color: #64748b; text-transform: uppercase;'>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Assignment</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>25.00%</td></tr>
+                            </tbody>
+                            <tfoot style='background-color: #eff6ff;'>
+                                <tr>
+                                    <td style='padding: 12px; font-weight: bold; color: #1d4ed8;'>NEW CUMULATIVE MARKS</td>
+                                    <td style='padding: 12px; text-align: right; font-weight: 900; color: #1d4ed8; font-size: 18px;'>27.86%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div style='margin-top: 30px; text-align: center;'>
+                            <a href='#' style='background-color: #3b82f6; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;'>View Full Report Card</a>
+                        </div>
+
+                        <div style='margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 12px; color: #a0aec0; text-align: center;'>
+                            <p>Instructor: test@example.com</p>
+                            <p>&copy; 2026 Academic Management System | RSPL Group</p>
+                        </div>
+                    </div>
+ERROR: SMTP Failure - The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to
+
+[3/25/2026 12:41:45 PM] TO: Namrata.Sharma@rishabhsoft.com | SUBJECT: Academic Results Update | BODY: 
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 30px; border-radius: 12px; background-color: #f8fafc; border: 1px solid #e2e8f0;'>
+                        <h2 style='color: #1a202c; border-bottom: 2px solid #3b82f6; padding-bottom: 10px;'>Grades Published!</h2>
+                        <p style='font-size: 16px; color: #4a5568;'>Hello <strong>Nams Rai</strong>,</p>
+                        <p style='font-size: 15px; color: #4a5568;'>New grades for <span style='color: #3b82f6; font-weight: bold;'>Science</span> (Spring 2026) have been published.</p>
+                        
+                        <table style='width: 100%; border-collapse: collapse; margin: 25px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);'>
+                            <thead style='background-color: #f1f5f9;'>
+                                <tr>
+                                    <th style='padding: 12px; text-align: left; font-size: 12px; color: #64748b; text-transform: uppercase;'>Assessment</th>
+                                    <th style='padding: 12px; text-align: right; font-size: 12px; color: #64748b; text-transform: uppercase;'>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Exam</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>45.00%</td></tr><tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Assignment</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>29.00%</td></tr><tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Practical</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>23.00%</td></tr><tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Participation</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>10.00%</td></tr>
+                            </tbody>
+                            <tfoot style='background-color: #eff6ff;'>
+                                <tr>
+                                    <td style='padding: 12px; font-weight: bold; color: #1d4ed8;'>NEW CUMULATIVE MARKS</td>
+                                    <td style='padding: 12px; text-align: right; font-weight: 900; color: #1d4ed8; font-size: 18px;'>32.30%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div style='margin-top: 30px; text-align: center;'>
+                            <a href='#' style='background-color: #3b82f6; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;'>View Full Report Card</a>
+                        </div>
+
+                        <div style='margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 12px; color: #a0aec0; text-align: center;'>
+                            <p>Instructor: test@example.com</p>
+                            <p>&copy; 2026 Academic Management System | RSPL Group</p>
+                        </div>
+                    </div>
+SUCCESS: Email delivered to SMTP server.
+
+[3/25/2026 12:44:50 PM] TO: namratasharma1910@gmail.com | SUBJECT: Academic Results Update | BODY: 
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 30px; border-radius: 12px; background-color: #f8fafc; border: 1px solid #e2e8f0;'>
+                        <h2 style='color: #1a202c; border-bottom: 2px solid #3b82f6; padding-bottom: 10px;'>Grades Published!</h2>
+                        <p style='font-size: 16px; color: #4a5568;'>Hello <strong>Pihu Sharma</strong>,</p>
+                        <p style='font-size: 15px; color: #4a5568;'>New grades for <span style='color: #3b82f6; font-weight: bold;'>Science</span> (Spring 2026) have been published.</p>
+                        
+                        <table style='width: 100%; border-collapse: collapse; margin: 25px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);'>
+                            <thead style='background-color: #f1f5f9;'>
+                                <tr>
+                                    <th style='padding: 12px; text-align: left; font-size: 12px; color: #64748b; text-transform: uppercase;'>Assessment</th>
+                                    <th style='padding: 12px; text-align: right; font-size: 12px; color: #64748b; text-transform: uppercase;'>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Exam</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>48.00%</td></tr><tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Assignment</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>27.00%</td></tr><tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Practical</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>29.00%</td></tr><tr><td style='padding: 8px; border-bottom: 1px solid #edf2f7;'>Participation</td><td style='padding: 8px; border-bottom: 1px solid #edf2f7; text-align: right; font-weight: bold;'>9.00%</td></tr>
+                            </tbody>
+                            <tfoot style='background-color: #eff6ff;'>
+                                <tr>
+                                    <td style='padding: 12px; font-weight: bold; color: #1d4ed8;'>NEW CUMULATIVE MARKS</td>
+                                    <td style='padding: 12px; text-align: right; font-weight: 900; color: #1d4ed8; font-size: 18px;'>34.00%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div style='margin-top: 30px; text-align: center;'>
+                            <a href='#' style='background-color: #3b82f6; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;'>View Full Report Card</a>
+                        </div>
+
+                        <div style='margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 12px; color: #a0aec0; text-align: center;'>
+                            <p>Instructor: test@example.com</p>
+                            <p>&copy; 2026 Academic Management System | RSPL Group</p>
+                        </div>
+                    </div>
+SUCCESS: Email delivered to SMTP server.
+

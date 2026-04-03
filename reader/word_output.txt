@@ -1,0 +1,446 @@
+SCOPE OF WORK
+
+Gradebook & Academic Performance Tracker
+
+
+
+
+
+Client:  RSPL
+
+Prepared by:  Presales Team
+
+Engagement Type:  Fixed Price
+
+Delivery Approach:  MVP First
+
+Date:  June 2025
+
+
+
+
+
+1. Project Overview
+
+
+
+RSPL's educational staff currently manage student grades through manual processes — spreadsheets and paper records — that are error-prone and difficult to maintain. Calculation mistakes in cumulative scores, inconsistent weightings, and no structured audit trail create inaccurate academic results. Students have no self-service view of their own progress, and teachers spend significant time on avoidable re-checking and correction.
+
+This SOW authorises the design, development, and delivery of the Gradebook & Academic Performance Tracker — a simple, rules-based web system. It will allow teachers to enter and publish grades, calculate cumulative scores automatically using configured weightings, and give students a clear, read-only view of their academic standing. No AI or machine learning components are included.
+
+
+
+2. Objectives
+
+
+
+Enable teachers to enter, edit, and publish grades for any student, subject, and assessment type — with built-in validation preventing blank, out-of-range, or non-numeric entries.
+
+Automatically calculate cumulative scores and subject averages using teacher-configured weightings, eliminating manual calculation errors.
+
+Restrict student grade visibility to published grades only, ensuring students never see incomplete or unverified grade sets.
+
+Provide students with a self-service view of their own grades and cumulative score, accessible without teacher assistance in under 1 minute.
+
+Log all grade entries, edits, and publication actions with user ID and timestamp, supporting a 3-academic-year audit retention requirement.
+
+Deliver a system that loads any grade entry or view screen within 3 seconds on a standard school network, with ≥99% availability during school hours.
+
+Complete delivery using an MVP-first approach so that core grade entry and calculation capabilities are available for use before full feature completion.
+
+
+
+3. Scope of Work — In Scope
+
+
+
+Grade Entry & Management
+
+Teachers can enter, edit, and delete grades per student, subject, and assessment type.
+
+Supported assessment types: exams, assignments, practicals, and participation — all carrying configurable weight.
+
+Input validation rejects blank, non-numeric, or out-of-range values before save.
+
+Grading Scale & Weightings
+
+Letter-based grading scale (A–F) with configurable pass/fail thresholds.
+
+Assessment weightings are configured by the teacher per class.
+
+Missing grades are bypassed in cumulative score calculation — only submitted grades contribute.
+
+Cumulative Score Calculation
+
+Weighted cumulative score calculated automatically on grade save or update.
+
+Subject averages displayed alongside cumulative score.
+
+No manual calculation required at any point.
+
+Grade Publication Control
+
+Grades are not visible to students until the teacher explicitly publishes them.
+
+Teachers can correct a published grade directly without secondary approval.
+
+Every publication and correction action is logged.
+
+Student Grade View
+
+Students see their own grades, subject averages, and cumulative score in a single read-only screen.
+
+Email notification sent to student when grades are published.
+
+Audit Log & History
+
+All grade entries, edits, and publication events logged with user ID and timestamp.
+
+Grade history retrievable for up to 3 academic terms.
+
+
+
+4. Out of Scope
+
+
+
+AI / ML grading suggestions or predictions — excluded per project constraint.
+
+Parent / guardian portal — deferred to a future phase.
+
+Integration with external student information systems — dependency not available in this engagement.
+
+Mobile application — web browser access only for MVP.
+
+High-performance or large-scale concurrency — standard school-scale usage only; no load testing required.
+
+Numerical grading scale — letter-based (A–F) only, as confirmed.
+
+
+
+5. Assumptions
+
+
+
+Assessment weightings are configured by each teacher per class. No school-level admin configuration is required for MVP.
+
+Teachers can correct a published grade directly without a secondary approval step.
+
+Grades become visible to students only after the teacher explicitly publishes them. Unpublished grades are not accessible to students.
+
+The grading scale is letter-based (A–F). Numerical input may be used for calculation but display is letter-grade only.
+
+All assessment types (exams, assignments, practicals, participation) carry a configurable weight. All types are in scope for MVP.
+
+Grade history is retained and accessible for a minimum of 3 academic terms.
+
+Students are notified by email when their grades are published. Email infrastructure will be provided by RSPL. [Delivery Risk: delay in email credentials will impact notification feature.]
+
+All system events (grade entry, edits, publication, deletions) are logged. Full audit scope confirmed.
+
+Missing grades are excluded from cumulative score calculation. The system will display an 'Incomplete' indicator where applicable.
+
+RSPL will provide a representative set of student and subject data for UAT. Absence of this data may require use of synthetic test data.
+
+
+
+6. Deliverables
+
+
+
+Deliverable
+
+Description
+
+Format
+
+Acceptance Criteria
+
+Requirements Specification
+
+Documented functional and non-functional requirements for all in-scope modules.
+
+Word / Confluence
+
+Client sign-off before build begins.
+
+Grade Entry & Validation Module
+
+Functional grade entry form with validation, weighting config, and save/edit/delete.
+
+Live system
+
+All CRUD operations pass UAT; validation triggers confirmed.
+
+Cumulative Score Engine
+
+Automatic weighted calculation on save; letter-grade display; missing grade bypass.
+
+Live system
+
+Calculation matches manual verification for 100% of UAT test cases.
+
+Grade Publication Control
+
+Teacher publish action; student visibility gating; correction capability.
+
+Live system
+
+Grades visible to students only post-publish; corrections logged.
+
+Student Grade View
+
+Read-only student dashboard showing grades, averages, cumulative score.
+
+Web application
+
+Student locates cumulative score within 1 screen navigation.
+
+Email Notification
+
+Automated email to student on grade publication using RSPL email infrastructure.
+
+Live system
+
+Email delivered within 5 minutes of publish action in UAT.
+
+Audit Log
+
+Immutable event log for all grade entries, edits, and publications.
+
+Live system
+
+100% of UAT test events traceable in log.
+
+Test Plan & UAT Report
+
+Test cases covering all in-scope features; executed UAT results with sign-off.
+
+Document
+
+Zero critical defects outstanding at go-live approval.
+
+Deployment & Operations Guide
+
+Runbook for deployment and basic system administration.
+
+Document
+
+Accepted by RSPL IT lead before go-live.
+
+
+
+8. Roles & Responsibilities
+
+
+
+Activity
+
+BA / PM
+
+Dev Team
+
+QA
+
+Teacher (Client)
+
+Student (Client)
+
+IT (RSPL)
+
+Requirements & sign-off
+
+R
+
+C
+
+C
+
+C
+
+I
+
+I
+
+Solution design
+
+A
+
+R
+
+C
+
+I
+
+I
+
+C
+
+Grade entry module build
+
+A
+
+R
+
+C
+
+I
+
+I
+
+I
+
+Cumulative score engine build
+
+A
+
+R
+
+C
+
+I
+
+I
+
+I
+
+Student view build
+
+A
+
+R
+
+C
+
+I
+
+I
+
+I
+
+Audit log build
+
+A
+
+R
+
+C
+
+I
+
+I
+
+C
+
+UAT execution & sign-off
+
+A
+
+C
+
+R
+
+C
+
+C
+
+I
+
+Go-live approval
+
+C
+
+I
+
+C
+
+A
+
+I
+
+R
+
+
+
+R = Responsible   A = Accountable   C = Consulted   I = Informed
+
+
+
+9. Acceptance Criteria
+
+
+
+Deliverable
+
+Criteria
+
+Measurement Method
+
+Target
+
+Grade Entry & Validation
+
+All CRUD operations complete without error; invalid inputs rejected.
+
+UAT test cases — all pass.
+
+100% pass rate
+
+Cumulative Score Engine
+
+Calculated score matches manual hand-calculation.
+
+Parallel calculation check in UAT.
+
+100% match
+
+Student Grade View
+
+Student reaches cumulative score without assistance.
+
+Timed usability test.
+
+Under 1 minute
+
+Grade Publication Control
+
+Unpublished grades not visible to students.
+
+UAT access control test.
+
+Zero visibility before publish
+
+Email Notification
+
+Student notified on grade publication.
+
+UAT: email received and timed.
+
+Within 5 minutes
+
+Audit Log
+
+All test grade events traceable in log.
+
+Log inspection post-UAT.
+
+100% traceable
+
+System Availability
+
+System accessible during school hours.
+
+Monitoring report.
+
+>=99% uptime
+
+Page Load Time
+
+All screens load within target on school network.
+
+Manual timing in UAT.
+
+<=3 seconds
+
+
+

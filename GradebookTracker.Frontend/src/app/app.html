@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="nav-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-primary);">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+      </svg>
+      <span>Gradebook</span>Tracker
+    </a>
+    <p style="color: var(--text-muted); font-size: 10px; opacity: 0.7; margin: 0;">System Online</p>
+    
+    <div class="nav-links">
+      @if (authService.isAuthenticated()) {
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
+        
+        @if (authService.hasRole('Teacher') || authService.hasRole('Admin')) {
+          <a routerLink="/grade-entry" routerLinkActive="active" class="nav-link">Grade Entry</a>
+          <a routerLink="/assessment-weighting" routerLinkActive="active" class="nav-link">Assessments</a>
+          <a routerLink="/term-management" routerLinkActive="active" class="nav-link">Terms</a>
+          <a routerLink="/grade-history" routerLinkActive="active" class="nav-link">History</a>
+          <a routerLink="/audit-log" routerLinkActive="active" class="nav-link">Audit Logs</a>
+        }
+        @if (authService.hasRole('Admin')) {
+          <a routerLink="/admin-audit" routerLinkActive="active" class="nav-link nav-link-admin">🛡️ Admin Audit</a>
+        }
+        
+        <div class="user-profile ms-4 flex items-center gap-4">
+          <span class="text-secondary text-sm">Welcome, {{ authService.currentUser()?.name || 'User' }}</span>
+          <button class="btn btn-secondary text-sm px-3 py-1" (click)="logout()">Logout</button>
+        </div>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+        <a routerLink="/register" class="btn btn-primary text-sm px-4 py-1.5 ms-2 rounded-full">Sign Up</a>
+      }
+    </div>
+  </div>
+</nav>
+
+<main class="container mt-6 mb-6 flex-1">
+  <router-outlet></router-outlet>
+</main>

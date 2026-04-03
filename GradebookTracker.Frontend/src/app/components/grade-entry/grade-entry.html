@@ -1,0 +1,153 @@
+<div class="animate-fade-in max-w-5xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <h2>Grade Entry</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+    
+    <div class="card p-6" style="border-top: 4px solid var(--accent-secondary);">
+      <h3 class="mb-4 text-lg">{{ editingId ? (isCorrection ? 'Correct Published Grade' : 'Edit Entry') : 'Add New Entry' }}</h3>
+      
+      @if(message) {
+        <div class="p-3 mb-4 rounded-lg text-sm border" 
+             [class.bg-red-900]="isError" [class.text-red-100]="isError" [class.border-red-500]="isError"
+             [class.bg-green-900]="!isError" [class.text-green-100]="!isError" [class.border-green-500]="!isError">
+          {{ message }}
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label class="form-label">Academic Term</label>
+          <select formControlName="termId" class="form-control" [attr.disabled]="editingId ? true : null">
+            @for(term of terms; track term.id) {
+              <option [value]="term.id">{{ term.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select formControlName="subjectId" class="form-control" [attr.disabled]="editingId ? true : null">
+            <option value="" disabled selected>Select Subject</option>
+            @for(sub of subjects; track sub.id) {
+              <option [value]="sub.id">{{ sub.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Student</label>
+          <select formControlName="studentId" class="form-control" [disabled]="!selectedSubjectId" [attr.disabled]="editingId ? true : null">
+            <option value="" disabled selected>Select Student</option>
+            @for(st of students; track st.id) {
+              <option [value]="st.id">{{ st.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Assessment Type</label>
+          @if(assessmentTypes.length > 0) {
+            <select formControlName="assessmentType" class="form-control" [attr.disabled]="editingId ? true : null">
+              <option value="" disabled selected>Select Assessment (Weight %)</option>
+              @for(type of assessmentTypes; track type.name) {
+                <option [value]="type.name">{{ type.displayName }}</option>
+              }
+            </select>
+          } @else {
+            <div class="text-[11px] text-yellow-500 italic p-2 bg-yellow-900/10 rounded">
+              Please configure weightings for this subject first.
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Score (0-100)</label>
+          <input type="number" formControlName="score" class="form-control" placeholder="100">
+        </div>
+
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary flex-1 mt-4" [disabled]="form.invalid || isLoading">
+            {{ isLoading ? 'Saving...' : (editingId ? (isCorrection ? 'Correct Grade' : 'Update Grade') : 'Save Grade') }}
+          </button>
+          @if(editingId) {
+            <button type="button" (click)="cancelEdit()" class="btn btn-secondary mt-4">Cancel</button>
+          }
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Side: Grade List & Publish -->
+    <div class="card md:col-span-2" style="grid-column: span 2;">
+      <div class="flex items-center justify-between mb-4 px-4 pt-4">
+        <h3 class="mb-0">Grade Records</h3>
+        
+        <button [disabled]="!selectedSubjectId || entries.length === 0 || isLoading" 
+                class="btn btn-secondary text-sm flex items-center gap-2"
+                (click)="publishGrades()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+          {{ selectedEntryIds.size > 0 ? 'Publish Selected (' + selectedEntryIds.size + ')' : 'Publish All Drafts' }}
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="w-10">
+                <input type="checkbox" (change)="toggleAll($event)" [disabled]="entries.length === 0">
+              </th>
+              <th>Student Name</th>
+              <th>Academic Term</th>
+              <th>Subject</th>
+              <th>Assessment</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(e of entries; track e.id) {
+              <tr [class.opacity-75]="e.isPublished">
+                <td>
+                  <input type="checkbox" [checked]="selectedEntryIds.has(e.id)" 
+                         (change)="toggleSelection(e.id)" [disabled]="e.isPublished">
+                </td>
+                <td class="font-medium">{{ e.student?.name }}</td>
+                <td class="text-xs">{{ e.term?.name }}</td>
+                <td class="text-xs text-muted">{{ e.subject?.name }}</td>
+                <td>{{ e.assessmentType }}</td>
+                <td class="font-bold">{{ e.score }}</td>
+                <td>
+                  <span class="badge" [class.badge-primary]="e.isPublished" [class.badge-warning]="!e.isPublished">
+                    {{ e.isPublished ? 'Published' : 'Draft' }}
+                  </span>
+                </td>
+                <td class="flex gap-2 justify-center">
+                  <button (click)="editEntry(e)" class="text-accent hover:opacity-75" [title]="e.isPublished ? 'Correct' : 'Edit'">
+                    @if(e.isPublished) {
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    } @else {
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    }
+                  </button>
+                  <button (click)="deleteEntry(e.id)" class="text-red-400 hover:text-red-300" title="Delete">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                  </button>
+                </td>
+              </tr>
+            }
+            @if(entries.length === 0) {
+              <tr>
+                <td colspan="8" class="text-center text-muted py-6">No entries found for this subject.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-muted mt-4">* Note: This interface lists elements you've just created. Published grades notify students via email logic.</p>
+    </div>
+
+  </div>
+</div>

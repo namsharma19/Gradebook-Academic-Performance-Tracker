@@ -1,0 +1,162 @@
+Prompts :- 
+
+1. Act as a senior Full stack developer with specialization Backend (.NET Core web api) and  in Frontend (Angular 21).
+	I have provided you the 2 files in which one is in excel having user stories about Gradebook & Academic Performance Tracker (RSPL).
+	It has 8 userstories with Module , Feature , Description and stakeholder. By reading each and every module 
+	create an api in asp.net core web api entity framework respectively. Where I have provided you a database name for creating tables and 
+	migrations respectively. Create tables accordingly. And all api should match with the given criteria with no extra apis. Also, perform jwt authentication. 
+	This was about a backend. Create backend project in such a way that it should be compatible if opening in asp.net core web api for testing api in swagger and also create 
+	ui page for swagger so i can test all api in that. 
+
+2. Now for the frontend project should be in Angular 21 and according to the given user stories and other doc file create a 
+	frontend project where it will start from registration then login then authentication/ authorization
+	for student and teachers respectively. The frontend project should be user interactive and with good 
+	user experience like it should have features like Grade Entry with Input Validation, Assessment Weighting Configuration,
+	Student Self-Service Grade Dashboard , Grade Publication Email Notification, Immutable Grade Audit Log, 
+	Historical Grade Retrieval accordingly. I have also provided you the connection string - 
+    "DefaultConnection": "Server=RSPLLT520\\SQLEXPRESS2022;Database=GradebookAcademicTracker;Integrated Security=True;TrustServerCertificate=True;MultipleActiveResultSets=true"
+
+3. Organize project with clean folder structure (Controllers, Services, Models, Middleware, Constants, Data, etc.)
+	Implement JWT (JSON Web Token) based authentication for securing API endpoints.Create authentication service for token generation, validation, and user authentication.
+	Configure Entity Framework Core with SQL Server for data persistence.Track user activities and changes for audit and debugging purposes.Add Swagger UI for API documentation and testing
+	Configure Swagger to require JWT Bearer token in Authorization header.Implement role-based access control (RBAC) with Admin, Teacher and Student roles. Configure middleware pipeline in correct order for security and performance.
+	Enable Cross-Origin Resource Sharing for frontend integration
+	
+
+
+Prompts for user stories - 
+
+1. Teacher – Grade Entry Management
+
+User Story:
+As a Teacher, I want to enter, edit, and save grades per student, subject, and assessment type through a form with built-in validation, 
+so that grade records are accurate and errors are prevented before data is saved.
+
+Acceptance Criteria:
+
+Teacher can create, edit, and delete a grade entry.
+System rejects invalid inputs (blank, non-numeric, out-of-range).
+Supported types: Exam, Assignment, Practical, Participation.
+Saved entries reflect immediately.
+
+Prompt:
+Design a grade management form for teachers that allows creating, editing, and deleting student grades by student, subject, and assessment type 
+(Exam, Assignment, Practical, Participation). Include real-time validation to reject blank, non-numeric, or out-of-range values with clear error messages before saving. 
+Ensure all saved changes are instantly reflected in the grade records.
+
+2. Teacher – Assessment Weight Configuration
+
+User Story:
+As a Teacher, I want to configure the weighting for each assessment type per class.
+
+Acceptance Criteria:
+
+Set percentage weights per type.
+Total must equal 100%.
+Letter grading scale (A–F) with thresholds.
+Changes affect future calculations only.
+
+Prompt:
+Design a teacher interface to configure assessment weightings per class. Allow setting percentage weights for assessment types (Exam, Assignment, Practical, Participation) with validation ensuring the total equals 100% before saving. 
+Include configurable letter grading scale (A–F) with pass/fail thresholds. Ensure changes apply only to future calculations while preserving historical grade records.
+
+3. Teacher – Automatic Score Calculation
+
+User Story:
+As a Teacher, I want cumulative scores and subject averages calculated automatically.
+
+Acceptance Criteria:
+
+Auto recalculation on save/edit.
+Uses configured weightings.
+Missing grades excluded with ‘Incomplete’ indicator.
+Matches manual calculation.
+
+Prompt:
+Build a grade calculation system that automatically updates cumulative scores and subject averages whenever a grade is created or edited. 
+Use configured assessment weightings in calculations, exclude missing grades, and display an ‘Incomplete’ indicator where applicable.
+ Ensure results are accurate and match manual calculations across all test cases.
+
+4. Teacher – Grade Publishing Control
+
+User Story:
+As a Teacher, I want to control when grades are published and correct them if needed.
+
+Acceptance Criteria:
+
+Grades hidden until published.
+Publish individually or in bulk.
+Direct correction allowed.
+All actions logged.
+
+Prompt:
+Create a grade publishing system where teachers control visibility of grades to students. 
+Allow publishing individual or bulk grades, and enable direct correction of published grades without approval workflows. 
+Implement audit logging for every publish and edit action, capturing user ID and timestamp.
+
+5. Teacher – Historical Grade Access
+
+User Story:
+As a Teacher, I want to retrieve grade records for the last 3 terms.
+
+Acceptance Criteria:
+
+Access up to 3 terms.
+Filter by term, subject, student.
+Read-only records.
+Loads within 3 seconds.
+
+Prompt:
+Design a grade history module that allows teachers to access records for the past three academic terms. 
+Provide filtering by term, subject, and student, ensure records are read-only, and optimize performance so results load within 3 seconds on standard school networks.
+
+6. Student – Grade Dashboard
+
+User Story:
+As a Student, I want to view my grades and performance in one place.
+
+Acceptance Criteria:
+
+Only own data visible.
+Shows grades, averages, cumulative score.
+Only published grades shown.
+Accessible within 1 minute.
+
+Prompt:
+Design a student dashboard that displays only the logged-in student’s published academic data in a single, intuitive view. 
+Include individual grades, subject-wise averages, and overall cumulative score. Ensure strict access control so students cannot view others’ records, and hide all unpublished grades. 
+Optimize the layout for quick access so the cumulative score is reachable within one screen navigation and under one minute.
+
+7. Student – Email Notification
+
+User Story:
+As a Student, I want to receive email notifications when grades are published.
+
+Acceptance Criteria:
+
+Email sent automatically.
+Includes student name and subject.
+Delivered within 5 minutes.
+Uses existing email infrastructure.
+
+Prompt:
+Build an automated email notification system that triggers when a teacher publishes student grades. 
+The email should include the student’s name, subject, and a clear call-to-action to log in and view results. 
+Ensure delivery within 5 minutes of publishing and integrate seamlessly with RSPL’s existing email infrastructure using configured credentials.
+
+8. Administrator – Audit Logging
+
+User Story:
+As a School Administrator, I want all grade actions logged for compliance.
+
+Acceptance Criteria:
+
+Logs all actions (create, edit, delete, publish, correct).
+Includes event type, reference ID, values, actor, timestamp.
+Logs are immutable.
+Queryable by filters.
+
+Prompt:
+Design a secure audit logging system that automatically records all grade-related actions, including create, edit, delete, publish, and correction events. 
+Each log entry must capture event type, reference ID, original value, new value, actor (user ID), and timestamp. Ensure logs are immutable (read-only) for all user roles. 
+Provide an admin interface to query logs efficiently by date range, event type, and student or subject reference for compliance and dispute resolution purposes.

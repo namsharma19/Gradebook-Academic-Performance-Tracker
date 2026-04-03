@@ -1,0 +1,2 @@
+wwwroot\swagger\index.html
+C:\Users\Namrata.sharma\source\repos\SOW\GradebookTracker.Backend\wwwroot\swagger\index.html

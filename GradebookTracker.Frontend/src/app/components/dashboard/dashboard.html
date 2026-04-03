@@ -1,0 +1,132 @@
+<div class="animate-fade-in">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Dashboard</h1>
+    <div class="badge badge-primary">{{ authService.currentUser()?.role }}</div>
+  </div>
+
+  @if (isTeacher) {
+    <div class="card mb-6" style="border-left: 4px solid var(--accent-primary);">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3>Welcome, {{ authService.currentUser()?.name }}!</h3>
+          <p class="mb-0 text-sm">You have access to manage grade entries and assessment weightings.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+      <div class="card" routerLink="/grade-entry" style="cursor: pointer;">
+        <h3 class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-accent-secondary" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Grade Entry
+        </h3>
+        <p class="text-sm">Manage student grades, publish and configure entries.</p>
+        <button class="btn btn-secondary mt-2">Open Grade Entry</button>
+      </div>
+
+      <div class="card" routerLink="/assessment-weighting" style="cursor: pointer;">
+        <h3 class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-accent-primary" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          Assessments
+        </h3>
+        <p class="text-sm">Configure assessment type weightings for your subjects.</p>
+        <button class="btn btn-primary mt-2">Setup Weightings</button>
+      </div>
+    </div>
+  }
+
+  @if (isStudent) {
+    <div class="card mb-6" style="border-left: 4px solid var(--accent-secondary);">
+      <h3>Academic Performance</h3>
+      <p class="text-sm mb-0">Below are your published grades and cumulative scores per subject.</p>
+    </div>
+
+    @if (isLoading) {
+      <div class="text-center py-6">
+        <div class="text-muted">Loading your grades...</div>
+      </div>
+    } @else {
+      @if (studentResults.length === 0) {
+        <div class="text-center py-6 text-muted border border-dashed border-gray-600 rounded-lg">
+          No published grades available yet.
+        </div>
+      } @else {
+        @if (isStudent && studentResults) {
+    <div class="animate-fade-in space-y-8">
+      
+      <!-- Summary Card -->
+      <div class="card p-8 text-center bg-gradient-to-br from-indigo-900/40 to-slate-900 border-indigo-500/30">
+        <h3 class="text-muted text-sm uppercase tracking-widest mb-2 font-semibold">Overall Academic Standing</h3>
+        <div class="text-6xl font-black mb-3" style="color: var(--accent-primary)">
+          {{ studentResults.overallAverage }}%
+        </div>
+        <p class="text-muted">Calculated across {{ studentResults.subjects?.length || 0 }} subjects</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+        @for (subject of studentResults.subjects; track subject.subjectId) {
+          <div class="card p-6 border-l-4 hover:translate-y-[-4px] transition-transform" 
+               [style.border-left-color]="subject.isPassing ? 'var(--accent-primary)' : 'var(--error)'">
+            
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-3">
+              <h4 class="mb-0 font-bold text-xl uppercase tracking-tight" style="color: var(--text-primary)">
+                {{ subject.subjectName }}
+              </h4>
+              <div class="flex items-center gap-3">
+                @if (subject.isIncomplete) {
+                  <span class="px-2 py-1 rounded bg-yellow-900/50 text-yellow-200 text-[10px] font-bold uppercase tracking-wider border border-yellow-700/50">
+                    Incomplete
+                  </span>
+                }
+                <div class="badge badge-primary text-sm px-3 py-1 font-bold">
+                  {{ subject.letterGrade }}
+                </div>
+                <div class="badge badge-success text-sm px-3 py-1 font-bold">
+                  {{ subject.cumulativeScore }}%
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              @for (entry of subject.entries; track entry.assessmentType) {
+                <div class="flex items-center justify-between group p-2 rounded hover:bg-white/5 transition-colors">
+                  <div class="flex flex-col">
+                    <span class="text-sm font-medium">{{ entry.assessmentType }}</span>
+                    <span class="text-[10px] text-muted font-mono">{{ entry.appliedWeightPercentage }}% WEIGHT</span>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <div class="text-xs font-bold px-2 py-1 rounded bg-gray-800 border border-gray-700">
+                      {{ entry.score }}%
+                    </div>
+                    <div class="w-6 text-center font-black text-sm" 
+                         [style.color]="entry.letterGrade === 'F' ? 'var(--error)' : 'var(--accent-primary)'">
+                      {{ entry.letterGrade }}
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-gray-800">
+              <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-muted">
+                <span>Pass Threshold: {{ (subject.isPassing ? 'PASS' : 'FAIL') }}</span>
+                <span>Standing: {{ subject.isPassing ? 'CLEAR' : 'RETAKE REQUIRED' }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (studentResults.subjects?.length === 0) {
+        <div class="card p-12 text-center opacity-75">
+          <div class="text-4xl mb-4">📚</div>
+          <h3>No Academic Records</h3>
+          <p class="text-muted">Your grades have not been published by your teachers yet.</p>
+        </div>
+      }
+    </div>
+  }
+      }
+    }
+  }
+</div>

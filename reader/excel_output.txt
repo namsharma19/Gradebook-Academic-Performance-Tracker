@@ -1,0 +1,60 @@
+=== Sheet: User Stories ===
+User Stories — Gradebook & Academic Performance Tracker (RSPL),,,,,
+S.No,Module,Feature,User Story,Description,Stakeholder
+1,Grade Entry & Management,Grade Entry with Input Validation,US001,"As a Teacher, I want to enter, edit, and save grades per student, subject, and assessment type through a form with built-in validation, so that grade records are accurate and errors are prevented before data is saved.
+
+Acceptance Criteria:
+- Teacher can create, edit, and delete a grade entry for any student / subject / assessment combination.
+- System rejects blank, non-numeric, or out-of-range values with a plain-language error message before saving.
+- Supported assessment types: Exam, Assignment, Practical, Participation.
+- All saved entries are immediately reflected in the grade record.","Teacher, BA / QA"
+2,Grading Scale & Weightings,Assessment Weighting Configuration,US002,"As a Teacher, I want to configure the weighting for each assessment type per class, so that cumulative scores reflect the correct contribution of each assessment to the final grade.
+
+Acceptance Criteria:
+- Teacher can set a percentage weight per assessment type per class.
+- Total weightings across all types must equal 100%; system validates this before saving.
+- Grading scale is letter-based (A–F) with configurable pass/fail thresholds.
+- Weighting changes apply to future score calculations; historical records are preserved.","Teacher, BA / Dev"
+3,Cumulative Score Calculation,Automatic Weighted Score Calculation,US003,"As a Teacher, I want cumulative scores and subject averages to be calculated automatically whenever a grade is saved or updated, so that I never need to manually compute results and calculation errors are eliminated.
+
+Acceptance Criteria:
+- Cumulative score is recalculated automatically on every grade save or edit.
+- Calculation uses the configured weighting per assessment type.
+- Assessments with no grade entered are excluded from the calculation; an 'Incomplete' indicator is shown.
+- Calculated score matches manual hand-calculation for 100% of UAT test cases.","Teacher, Student, BA / Dev"
+4,Grade Publication Control,Grade Publish & Correction,US004,"As a Teacher, I want to control when grades are published to students and be able to correct a published grade directly, so that students only see verified grades and corrections can be applied without friction.
+
+Acceptance Criteria:
+- Grades are not visible to students until the teacher explicitly publishes them.
+- Teacher can publish individual or bulk grade sets.
+- Teacher can correct a published grade directly without secondary approval.
+- Every publish and correction action is logged with user ID and timestamp.","Teacher, Student, BA / QA"
+5,Student Grade View,Student Self-Service Grade Dashboard,US005,"As a Student, I want to view my own published grades, subject averages, and cumulative score on a single screen without teacher assistance, so that I can monitor my academic progress at any time.
+
+Acceptance Criteria:
+- Student sees only their own grades; no access to other students' records.
+- Dashboard shows: individual grades, subject averages, and cumulative score in one view.
+- Only published grades are displayed; unpublished entries are not visible.
+- Student reaches cumulative score within 1 screen navigation in under 1 minute (UAT usability test).","Student, Teacher, BA / UX"
+6,Student Grade View,Grade Publication Email Notification,US006,"As a Student, I want to receive an email notification when my grades are published by my teacher, so that I know when to check my results without having to log in repeatedly.
+
+Acceptance Criteria:
+- Email is sent automatically to the student when a teacher publishes their grades.
+- Email contains: student name, subject, and a prompt to log in to view results.
+- Email is delivered within 5 minutes of the publish action (verified in UAT).
+- Notification uses RSPL's existing email infrastructure via configured credentials.","Student, IT (RSPL), Dev"
+7,Audit Log & History,Immutable Grade Audit Log,US007,"As a School Administrator, I want every grade entry, edit, and publication action to be logged with user ID and timestamp, so that the institution has a reliable audit trail for compliance and dispute resolution.
+
+Acceptance Criteria:
+- All grade events (create, edit, delete, publish, correct) are logged automatically.
+- Each log entry contains: event type, reference ID, original value, new value, actor, and timestamp.
+- Log entries are read-only; no user role can edit or delete them.
+- Audit log is queryable by date range, event type, and student/subject reference.","School Admin, Compliance, IT (RSPL)"
+8,Audit Log & History,Historical Grade Retrieval,US008,"As a Teacher, I want to retrieve grade records for any of the last 3 academic terms, so that I can review past performance, resolve disputes, and provide historical academic context when needed.
+
+Acceptance Criteria:
+- Grade history is accessible for a minimum of 3 academic terms.
+- Teacher can filter historical records by term, subject, and student.
+- Historical records are read-only; past grades cannot be edited from the history view.
+- Records load within 3 seconds on a standard school network.","Teacher, School Admin, IT (RSPL)"
+

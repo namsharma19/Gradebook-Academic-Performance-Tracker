@@ -1,0 +1,117 @@
+<div class="animate-fade-in max-w-4xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <h2>Configure Assessment Weightings</h2>
+  </div>
+
+  <div class="card p-6" style="border-top: 4px solid var(--accent-primary);">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="form-group mb-0">
+          <label class="form-label">Subject</label>
+          <select formControlName="subjectId" class="form-control">
+            <option value="" disabled selected>Select a subject</option>
+            @for(sub of subjects; track sub.id) {
+              <option [value]="sub.id">{{ sub.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group mb-0">
+          <label class="form-label">Academic Term</label>
+          <select formControlName="termId" class="form-control">
+            <option value="" disabled>Select a term</option>
+            @for(term of terms; track term.id) {
+              <option [value]="term.id">{{ term.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      @if(message) {
+        <div class="p-3 mb-4 rounded-lg text-sm border" 
+             [class.bg-red-900]="isError" [class.text-red-100]="isError" [class.border-red-500]="isError"
+             [class.bg-green-900]="!isError" [class.text-green-100]="!isError" [class.border-green-500]="!isError">
+          {{ message }}
+        </div>
+      }
+
+      @if (selectedSubjectId) {
+        <div class="mt-8">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="mb-0">Weightings list</h4>
+            <div class="badge" [class.badge-success]="totalWeight === 100" [class.badge-warning]="totalWeight !== 100">
+              Total: {{ totalWeight }}%
+            </div>
+          </div>
+          
+          <div formArrayName="weightings">
+            @for(w of weightings.controls; track $index; let i = $index) {
+              <div [formGroupName]="i" class="flex items-start gap-4 mb-4 p-4 rounded-lg" style="background: rgba(30, 41, 59, 0.4); border: 1px solid var(--border-color)">
+                
+                <div class="flex-1 form-group mb-0">
+                  <label class="form-label text-xs">Assessment Name</label>
+                  <input type="text" formControlName="assessmentType" class="form-control" placeholder="e.g. Midterm Exam">
+                </div>
+
+                <div class="w-32 form-group mb-0">
+                  <label class="form-label text-xs">Weight (%)</label>
+                  <input type="number" formControlName="weightPercentage" class="form-control" placeholder="0">
+                </div>
+
+                <div class="pt-6">
+                  <button type="button" class="btn btn-danger py-2 px-3" (click)="removeWeighting(i)">
+                    &times;
+                  </button>
+                </div>
+
+              </div>
+            }
+          </div>
+
+          <button type="button" class="btn btn-secondary mt-2 text-sm" (click)="addWeighting('', 0)">
+            + Add Assessment Type
+          </button>
+
+          <hr class="my-8" style="border-color: var(--border-color);">
+
+          <h4 class="mb-4">Grading Thresholds (Letter Scales)</h4>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+            <div class="form-group mb-0">
+              <label class="form-label text-xs">Score for 'A' (%)</label>
+              <input type="number" formControlName="a_Threshold" class="form-control" placeholder="90">
+            </div>
+            <div class="form-group mb-0">
+              <label class="form-label text-xs">Score for 'B' (%)</label>
+              <input type="number" formControlName="b_Threshold" class="form-control" placeholder="80">
+            </div>
+            <div class="form-group mb-0">
+              <label class="form-label text-xs">Score for 'C' (%)</label>
+              <input type="number" formControlName="c_Threshold" class="form-control" placeholder="70">
+            </div>
+            <div class="form-group mb-0">
+              <label class="form-label text-xs">Score for 'D' (%)</label>
+              <input type="number" formControlName="d_Threshold" class="form-control" placeholder="60">
+            </div>
+            <div class="form-group mb-0">
+              <label class="form-label text-xs">Pass Threshold (%)</label>
+              <input type="number" formControlName="passThreshold" class="form-control" placeholder="60">
+            </div>
+          </div>
+
+          <hr class="my-6" style="border-color: var(--border-color);">
+
+          <div class="flex justify-end gap-4">
+            <button type="submit" class="btn btn-primary px-8" [disabled]="form.invalid || isLoading || totalWeight !== 100">
+              @if(isLoading) { Saving... } @else { Save Configurations }
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="py-12 text-center text-muted">
+          Please select a subject to configure its assessment weightings.
+        </div>
+      }
+    </form>
+  </div>
+</div>

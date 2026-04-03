@@ -1,0 +1,6 @@
+@GradebookTracker.Backend_HostAddress = http://localhost:5161
+
+GET {{GradebookTracker.Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

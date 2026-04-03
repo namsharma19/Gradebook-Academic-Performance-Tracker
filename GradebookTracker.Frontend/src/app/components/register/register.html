@@ -1,0 +1,49 @@
+<div class="flex items-center justify-center min-h-[80vh] animate-fade-in">
+  <div class="card w-full" style="max-width: 420px; border-top: 4px solid var(--accent-primary);">
+    <h2 class="text-center mb-6">Create an Account</h2>
+
+    @if (errorMessage()) {
+      <div class="p-3 mb-4 text-sm rounded-lg" style="background:#fde8e8; color:#c0392b; border:1px solid #f5b7b1;">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label" for="name">Full Name</label>
+        <input type="text" id="name" formControlName="name" class="form-control" placeholder="John Doe">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input type="email" id="email" formControlName="email" class="form-control" placeholder="name@school.edu">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" formControlName="password" class="form-control" placeholder="Min 6 characters">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="role">I am a</label>
+        <select id="role" formControlName="role" class="form-control">
+          <option value="Student">Student</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Admin">School Administrator</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block mt-4 py-3 text-base" [disabled]="registerForm.invalid || isLoading()">
+        @if (isLoading()) {
+          Processing...
+        } @else {
+          Register
+        }
+      </button>
+
+      <div class="text-center mt-6 text-sm text-secondary">
+        Already have an account? <a routerLink="/login" style="color: var(--accent-primary); text-decoration: none;">Log in here</a>
+      </div>
+    </form>
+  </div>
+</div>
